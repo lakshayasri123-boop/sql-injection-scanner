@@ -1,0 +1,51 @@
+======================================================================
+ SQL INJECTION SCAN REPORT
+======================================================================
+ Target     : http://127.0.0.1:39233/
+ Techniques : error, boolean
+ Tested     : 5 parameter(s) in 4 endpoint(s)
+ Requests   : 54   Time: 0.0s
+ Findings   : 6 injection point(s) (2 critical, 4 high)
+----------------------------------------------------------------------
+[CRITICAL] BOOLEAN-BASED SQL INJECTION
+    Where    : GET /products  parameter 'id'
+    Database : unknown   Confidence: High
+    Payload  : 1 AND 1=1   vs   1 AND 1=2
+    Evidence : numeric context: TRUE condition gave the normal page (status 200), FALSE condition changed it (309 -> 211 characters).
+    Fix      : Use parameterised queries / prepared statements (never build SQL by string concatenation), validate input, run the database account with least privilege and hide database errors from users.
+
+[CRITICAL] BOOLEAN-BASED SQL INJECTION
+    Where    : GET /search  parameter 'name'
+    Database : unknown   Confidence: High
+    Payload  : Laptop' AND '1'='1   vs   Laptop' AND '1'='2
+    Evidence : string context: TRUE condition gave the normal page (status 200), FALSE condition changed it (333 -> 235 characters).
+    Fix      : Use parameterised queries / prepared statements (never build SQL by string concatenation), validate input, run the database account with least privilege and hide database errors from users.
+
+[HIGH] ERROR-BASED SQL INJECTION
+    Where    : POST /login  parameter 'password'
+    Database : SQLite   Confidence: High
+    Payload  : test'
+    Evidence : Response contains: ...base error</h1><pre>sqlite3.OperationalError: unrecognized token: "'test''"</pre><hr><sma...
+    Fix      : Use parameterised queries / prepared statements (never build SQL by string concatenation), validate input, run the database account with least privilege and hide database errors from users.
+
+[HIGH] ERROR-BASED SQL INJECTION
+    Where    : POST /login  parameter 'username'
+    Database : SQLite   Confidence: High
+    Payload  : test'
+    Evidence : Response contains: ...base error</h1><pre>sqlite3.OperationalError: near "test": syntax error</pre><hr><small>Demo shop - inte...
+    Fix      : Use parameterised queries / prepared statements (never build SQL by string concatenation), validate input, run the database account with least privilege and hide database errors from users.
+
+[HIGH] ERROR-BASED SQL INJECTION
+    Where    : GET /products  parameter 'id'
+    Database : SQLite   Confidence: High
+    Payload  : 1'
+    Evidence : Response contains: ...base error</h1><pre>sqlite3.OperationalError: unrecognized token: "'"</pre><hr><small>Demo shop - i...
+    Fix      : Use parameterised queries / prepared statements (never build SQL by string concatenation), validate input, run the database account with least privilege and hide database errors from users.
+
+[HIGH] ERROR-BASED SQL INJECTION
+    Where    : GET /search  parameter 'name'
+    Database : SQLite   Confidence: High
+    Payload  : Laptop'
+    Evidence : Response contains: ...base error</h1><pre>sqlite3.OperationalError: unrecognized token: "'Laptop''"</pre><hr><s...
+    Fix      : Use parameterised queries / prepared statements (never build SQL by string concatenation), validate input, run the database account with least privilege and hide database errors from users.
+

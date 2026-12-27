@@ -1,0 +1,98 @@
+{
+  "generated_at": "2026-12-27T20:23:25",
+  "target": "http://127.0.0.1:34221/",
+  "techniques": [
+    "error",
+    "boolean"
+  ],
+  "parameters_tested": 5,
+  "requests": 54,
+  "duration_seconds": 0.04,
+  "summary": {
+    "CRITICAL": 2,
+    "HIGH": 4,
+    "MEDIUM": 0,
+    "LOW": 0
+  },
+  "errors": [],
+  "findings": [
+    {
+      "technique": "boolean",
+      "severity": "CRITICAL",
+      "confidence": "High",
+      "method": "GET",
+      "url": "http://127.0.0.1:34221/products",
+      "parameter": "id",
+      "payload": "1 AND 1=1   vs   1 AND 1=2",
+      "evidence": "numeric context: TRUE condition gave the normal page (status 200), FALSE condition changed it (309 -> 211 characters).",
+      "description": "Adding an always-true condition left the page unchanged while an always-false condition changed it, so the input is evaluated as SQL.",
+      "recommendation": "Use parameterised queries / prepared statements (never build SQL by string concatenation), validate input, run the database account with least privilege and hide database errors from users.",
+      "dbms": "unknown"
+    },
+    {
+      "technique": "boolean",
+      "severity": "CRITICAL",
+      "confidence": "High",
+      "method": "GET",
+      "url": "http://127.0.0.1:34221/search",
+      "parameter": "name",
+      "payload": "Laptop' AND '1'='1   vs   Laptop' AND '1'='2",
+      "evidence": "string context: TRUE condition gave the normal page (status 200), FALSE condition changed it (333 -> 235 characters).",
+      "description": "Adding an always-true condition left the page unchanged while an always-false condition changed it, so the input is evaluated as SQL.",
+      "recommendation": "Use parameterised queries / prepared statements (never build SQL by string concatenation), validate input, run the database account with least privilege and hide database errors from users.",
+      "dbms": "unknown"
+    },
+    {
+      "technique": "error",
+      "severity": "HIGH",
+      "confidence": "High",
+      "method": "POST",
+      "url": "http://127.0.0.1:34221/login",
+      "parameter": "password",
+      "payload": "test'",
+      "evidence": "Response contains: ...base error</h1><pre>sqlite3.OperationalError: unrecognized token: \"'test''\"</pre><hr><sma...",
+      "description": "Special characters broke the SQL query and the application leaked a database error message, so user input is placed directly into SQL.",
+      "recommendation": "Use parameterised queries / prepared statements (never build SQL by string concatenation), validate input, run the database account with least privilege and hide database errors from users.",
+      "dbms": "SQLite"
+    },
+    {
+      "technique": "error",
+      "severity": "HIGH",
+      "confidence": "High",
+      "method": "POST",
+      "url": "http://127.0.0.1:34221/login",
+      "parameter": "username",
+      "payload": "test'",
+      "evidence": "Response contains: ...base error</h1><pre>sqlite3.OperationalError: near \"test\": syntax error</pre><hr><small>Demo shop - inte...",
+      "description": "Special characters broke the SQL query and the application leaked a database error message, so user input is placed directly into SQL.",
+      "recommendation": "Use parameterised queries / prepared statements (never build SQL by string concatenation), validate input, run the database account with least privilege and hide database errors from users.",
+      "dbms": "SQLite"
+    },
+    {
+      "technique": "error",
+      "severity": "HIGH",
+      "confidence": "High",
+      "method": "GET",
+      "url": "http://127.0.0.1:34221/products",
+      "parameter": "id",
+      "payload": "1'",
+      "evidence": "Response contains: ...base error</h1><pre>sqlite3.OperationalError: unrecognized token: \"'\"</pre><hr><small>Demo shop - i...",
+      "description": "Special characters broke the SQL query and the application leaked a database error message, so user input is placed directly into SQL.",
+      "recommendation": "Use parameterised queries / prepared statements (never build SQL by string concatenation), validate input, run the database account with least privilege and hide database errors from users.",
+      "dbms": "SQLite"
+    },
+    {
+      "technique": "error",
+      "severity": "HIGH",
+      "confidence": "High",
+      "method": "GET",
+      "url": "http://127.0.0.1:34221/search",
+      "parameter": "name",
+      "payload": "Laptop'",
+      "evidence": "Response contains: ...base error</h1><pre>sqlite3.OperationalError: unrecognized token: \"'Laptop''\"</pre><hr><s...",
+      "description": "Special characters broke the SQL query and the application leaked a database error message, so user input is placed directly into SQL.",
+      "recommendation": "Use parameterised queries / prepared statements (never build SQL by string concatenation), validate input, run the database account with least privilege and hide database errors from users.",
+      "dbms": "SQLite"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SQL Injection Scan</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#12161c;color:#e8eaed;margin:0;padding:24px}
+h1{margin:0 0 4px} .meta{color:#9aa0a6;margin-bottom:20px}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.card{background:#1e242c;padding:14px 22px;border-radius:8px;display:flex;flex-direction:column;align-items:center}
+.card b{font-size:28px}
+table{width:100%;border-collapse:collapse;background:#1e242c}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #2d343d;vertical-align:top;font-size:13px}
+th{background:#262d36} code{color:#80cbc4;word-break:break-all}
+.sev{color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700}
+</style></head><body>
+<h1>SQL Injection Scan Report</h1>
+<div class="meta">Target: http://127.0.0.1:42799/ &middot; Generated 2026-12-27 20:23
+&middot; 5 parameters tested &middot; 54 requests &middot;
+Techniques: error, boolean</div>
+<div class="cards"><div class="card" style="border-top:4px solid #b71c1c"><b>2</b><span>CRITICAL</span></div><div class="card" style="border-top:4px solid #e65100"><b>4</b><span>HIGH</span></div><div class="card" style="border-top:4px solid #f9a825"><b>0</b><span>MEDIUM</span></div><div class="card" style="border-top:4px solid #1565c0"><b>0</b><span>LOW</span></div></div>
+<table><tr><th>Severity</th><th>Technique</th><th>Endpoint</th><th>Parameter</th><th>Database</th><th>Payload</th><th>Evidence</th></tr>
+<tr><td><span class='sev' style='background:#b71c1c'>CRITICAL</span></td><td>boolean</td><td>GET /products</td><td><code>id</code></td><td>unknown</td><td><code>1 AND 1=1   vs   1 AND 1=2</code></td><td>numeric context: TRUE condition gave the normal page (status 200), FALSE condition changed it (309 -&gt; 211 characters).</td></tr><tr><td><span class='sev' style='background:#b71c1c'>CRITICAL</span></td><td>boolean</td><td>GET /search</td><td><code>name</code></td><td>unknown</td><td><code>Laptop&#x27; AND &#x27;1&#x27;=&#x27;1   vs   Laptop&#x27; AND &#x27;1&#x27;=&#x27;2</code></td><td>string context: TRUE condition gave the normal page (status 200), FALSE condition changed it (333 -&gt; 235 characters).</td></tr><tr><td><span class='sev' style='background:#e65100'>HIGH</span></td><td>error</td><td>POST /login</td><td><code>password</code></td><td>SQLite</td><td><code>test&#x27;</code></td><td>Response contains: ...base error&lt;/h1&gt;&lt;pre&gt;sqlite3.OperationalError: unrecognized token: &quot;&#x27;test&#x27;&#x27;&quot;&lt;/pre&gt;&lt;hr&gt;&lt;sma...</td></tr><tr><td><span class='sev' style='background:#e65100'>HIGH</span></td><td>error</td><td>POST /login</td><td><code>username</code></td><td>SQLite</td><td><code>test&#x27;</code></td><td>Response contains: ...base error&lt;/h1&gt;&lt;pre&gt;sqlite3.OperationalError: near &quot;test&quot;: syntax error&lt;/pre&gt;&lt;hr&gt;&lt;small&gt;Demo shop - inte...</td></tr><tr><td><span class='sev' style='background:#e65100'>HIGH</span></td><td>error</td><td>GET /products</td><td><code>id</code></td><td>SQLite</td><td><code>1&#x27;</code></td><td>Response contains: ...base error&lt;/h1&gt;&lt;pre&gt;sqlite3.OperationalError: unrecognized token: &quot;&#x27;&quot;&lt;/pre&gt;&lt;hr&gt;&lt;small&gt;Demo shop - i...</td></tr><tr><td><span class='sev' style='background:#e65100'>HIGH</span></td><td>error</td><td>GET /search</td><td><code>name</code></td><td>SQLite</td><td><code>Laptop&#x27;</code></td><td>Response contains: ...base error&lt;/h1&gt;&lt;pre&gt;sqlite3.OperationalError: unrecognized token: &quot;&#x27;Laptop&#x27;&#x27;&quot;&lt;/pre&gt;&lt;hr&gt;&lt;s...</td></tr></table>
+<p><b>Fix:</b> use parameterised queries / prepared statements, validate input, least-privilege DB accounts, hide DB errors.</p>
+
+</body></html>
